@@ -1,10 +1,10 @@
 [Adblock Plus 2.0]
 ! Title: Personal AdBlock Filter List
 ! Description: Custom adblock rules for personal use
-! Last modified: 2025-09-16
+! Last modified: 2026-12-11
 ! Expires: 7 days
 ! Homepage:
-! Version: 1.0.0
+! Version: 1.1.0
 
 ! Social Media Girls Forum filters
 forums.socialmediagirls.com##.js-offCanvasNavSource li:nth-child(n+3) .p-navEl-link
@@ -48,3 +48,24 @@ f95zone.to##.js-offCanvasNavSource li:nth-child(n+3) .p-navEl-link
 f95zone.to##body > div[style*="position: fixed"][style*="z-index"]:has(a[target="_blank"][href^="http"]:not([href*="f95zone"]))
 ! Whitespace-tolerant variant if the inline style gets serialized differently:
 ! f95zone.to##body > div:matches-attr("style"="/position:\s*fixed/"):has(a[target="_blank"][href^="http"]:not([href*="f95zone"]))
+
+! CamWhores.tv filters
+! fh network banner ads (fhgte.com / faphouse.com promos): top bar, above player, under player
+camwhores.tv##a.fh-line
+camwhores.tv##.sponsor
+! Nav menu ad links: PORN SHORTS, AI Porn, PREMIUM, PORN DUDE — all with rel="nofollow",
+! unlike the regular menu items
+camwhores.tv##ul.primary li:has(a[rel="nofollow"])
+! Player logo overlays: fhgte.com logo + lovescape mobile brand
+camwhores.tv##a.fp-logo , a.fp-brand
+! Friends bar: affiliate links incl. lovescape tracker
+camwhores.tv##.top-links .network
+! Ad/injection domains: VAST pre/post-pause video ads, kelpgrid popunder/chat/interstitial
+! scripts + injected creator blocks, teaejtc injection script, fh banner creatives,
+! lovescape tracker links
+||vast.lvsptrack.com^
+||kelpgrid.com^
+||footbathmockerpurse.com^
+||cdn-fc.com^
+||fhgte.com^
+||track.lovescape.link^

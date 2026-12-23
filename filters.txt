@@ -25,6 +25,16 @@ forums.socialmediagirls.com##.node--link .node-body
 ||glimmersmugglingsullen.com^
 ! ExoClick rotates first-level domains, so also block the /on.js loader by path
 ||*/on.js^$script,domain=forums.socialmediagirls.com
+! Same ExoClick campaign (clocid 2014520) loaded by an inline obfuscated
+! script inside the SAM units - domains rotate on every page load, so these
+! only cover the ones seen on 2026-12-23 (invisible beacons; the containers
+! are already hidden by the SAM rule above)
+||junfavvism.in^
+||onmgaqjtedci.in^
+||hkykkiazmhh.de^
+! Drop empty iframe boxes left behind when a nettrck iframe sits outside a
+! hidden SAM unit (network block above leaves the element itself in place)
+forums.socialmediagirls.com##iframe[src*="nettrck"]
 
 ! Bunkr site filters
 bunkr.site##[id^="__clb-spot_"]

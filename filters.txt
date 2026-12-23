@@ -12,9 +12,20 @@
 ! footer_fixed bar is injected via AJAX into a div[data-position] — hide on
 ! both class and data-position shape
 forums.socialmediagirls.com##.samCodeUnit , .samLinkUnit , .samBannerUnit , div[data-position]
+! Injected top banner ("She's Live Right Now..."): a body-level <a> with no
+! class/id, inline gradient style, linking to striply.com - second selector
+! covers landing-page rotation on the same campaign
+forums.socialmediagirls.com##body > a[href^="https://striply.com"] , body > a[style*="linear-gradient"]
+! Sub-nav promo ("Flirt, Play, Unlock..."): in .p-sectionLinks-list only the
+! affiliate links are external, the rest are relative/site-domain
+forums.socialmediagirls.com##.p-sectionLinks-list li:has(a[href^="http"]:not([href^="https://forums.socialmediagirls.com"]))
+! Same promo copies inside the top-nav dropdown menus
+forums.socialmediagirls.com##.p-navEl .menu a[href^="http"]:not([href^="https://forums.socialmediagirls.com"])
 ! Off-canvas promo links: the 5 real nav items are relative or site-domain
 ! hrefs, the ~12 affiliate promos are external — hide any li linking off-site
-forums.socialmediagirls.com##.js-offCanvasNavSource li:has(a[href^="http"]:not([href*="socialmediagirls.com"]))
+! (prefix exclusion, not substring: promo URLs embed
+! ag_custom_domain=socialmediagirls.com in the query string)
+forums.socialmediagirls.com##.js-offCanvasNavSource li:has(a[href^="http"]:not([href^="https://forums.socialmediagirls.com"]))
 forums.socialmediagirls.com##.node--link .node-body
 ! Ad domains: onclicka popunder, nettrck ad iframes, traffichaus adserve,
 ! ExoClick on.js popunder loaders (rotating first-level domains)
@@ -35,6 +46,11 @@ forums.socialmediagirls.com##.node--link .node-body
 ! Drop empty iframe boxes left behind when a nettrck iframe sits outside a
 ! hidden SAM unit (network block above leaves the element itself in place)
 forums.socialmediagirls.com##iframe[src*="nettrck"]
+! ExoClick video_slider popup + its transparent overlay divs (random ids,
+! injected at body level): the network blocks above usually prevent them,
+! these match on shape as a fallback
+forums.socialmediagirls.com##.video_slider , body > div[style*="z-index: 1001"]
+||striply.com^
 
 ! Bunkr site filters
 bunkr.site##[id^="__clb-spot_"]

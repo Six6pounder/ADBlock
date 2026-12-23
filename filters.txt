@@ -1,7 +1,7 @@
 [Adblock Plus 2.0]
 ! Title: Personal AdBlock Filter List
 ! Description: Custom adblock rules for personal use
-! Last modified: 2026-12-11
+! Last modified: 2026-12-23
 ! Expires: 7 days
 ! Homepage:
 ! Version: 1.1.0
@@ -69,3 +69,17 @@ camwhores.tv##.top-links .network
 ||cdn-fc.com^
 ||fhgte.com^
 ||track.lovescape.link^
+
+! Cum.st (OnlyHaven) filters
+! Premium upsell bar fixed to the bottom of the page
+cum.st##.premium-swipey-bar
+! Sidebar affiliate entries: only the promo links (ambersequence, theporndude,
+! thirsthub) carry rel="nofollow" — internal nav and Telegram do not
+cum.st##a[data-sidebar="menu-button"][rel~="nofollow"]
+! Ad unit placeholder filled in by the cdn.ambersequence.com script; class is
+! a hash, so match on the <ins> shape instead
+cum.st##ins[data-key]
+! Ad domains: ambersequence ad script (cdn) + affiliate redirects (go),
+! greentrafsa smartpop popunder (SCSpotScript)
+||ambersequence.com^
+||greentrafsa.com^

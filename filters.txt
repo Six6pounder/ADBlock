@@ -7,10 +7,20 @@
 ! Version: 1.1.0
 
 ! Social Media Girls Forum filters
-forums.socialmediagirls.com##.js-offCanvasNavSource li:nth-child(n+3) .p-navEl-link
+! SAM ad units (header, breadcrumb, footer, under members online): the base
+! class is always samCodeUnit/samLinkUnit regardless of data-position
+forums.socialmediagirls.com##.samCodeUnit , .samLinkUnit
+! Off-canvas promo links: the 5 real nav items are relative or site-domain
+! hrefs, the ~12 affiliate promos are external — hide any li linking off-site
+forums.socialmediagirls.com##.js-offCanvasNavSource li:has(a[href^="http"]:not([href*="socialmediagirls.com"]))
 forums.socialmediagirls.com##.node--link .node-body
-forums.socialmediagirls.com##.jamLinkUnitsevenjulytwofour
-forums.socialmediagirls.com##.aigirlfriendad-wrapper
+! Ad domains: onclicka popunder, nettrck ad iframes, traffichaus adserve,
+! ExoClick on.js popunder loaders (rotating first-level domains)
+||onclckmn.com^
+||t.nettrck.store^
+||traffichaus.com^
+||letterrecoveryunplanted.com^
+||glimmersmugglingsullen.com^
 
 ! Bunkr site filters
 bunkr.site##[id^="__clb-spot_"]

@@ -7,9 +7,11 @@
 ! Version: 1.1.0
 
 ! Social Media Girls Forum filters
-! SAM ad units (header, breadcrumb, footer, under members online): the base
-! class is always samCodeUnit/samLinkUnit regardless of data-position
-forums.socialmediagirls.com##.samCodeUnit , .samLinkUnit
+! SAM ad units (header, breadcrumb, footer, under members online, thread
+! content): containers use samCodeUnit/samLinkUnit/samBannerUnit, and the
+! footer_fixed bar is injected via AJAX into a div[data-position] — hide on
+! both class and data-position shape
+forums.socialmediagirls.com##.samCodeUnit , .samLinkUnit , .samBannerUnit , div[data-position]
 ! Off-canvas promo links: the 5 real nav items are relative or site-domain
 ! hrefs, the ~12 affiliate promos are external — hide any li linking off-site
 forums.socialmediagirls.com##.js-offCanvasNavSource li:has(a[href^="http"]:not([href*="socialmediagirls.com"]))
@@ -21,6 +23,8 @@ forums.socialmediagirls.com##.node--link .node-body
 ||traffichaus.com^
 ||letterrecoveryunplanted.com^
 ||glimmersmugglingsullen.com^
+! ExoClick rotates first-level domains, so also block the /on.js loader by path
+||*/on.js^$script,domain=forums.socialmediagirls.com
 
 ! Bunkr site filters
 bunkr.site##[id^="__clb-spot_"]
